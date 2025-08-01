@@ -25,10 +25,11 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   // Login function
-  const login = async (email, password) => {
+    const login = async (email, password) => {
     setLoading(true);
     try {
-      const { user, token } = await authService.login(email, password);
+      // Only destructure what we actually use
+      const { user } = await authService.login(email, password);
       setUser(user);
       navigate('/');
       return true;
